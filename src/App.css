@@ -1,0 +1,203 @@
+/* 外层 */
+.page{
+  padding:40px 20px 80px;
+  font-family:ui-sans-serif,-apple-system,Segoe UI,Inter,Roboto,Arial;
+  color:#0f172a;
+}
+
+/* 居中版心 */
+.container{
+  width:1100px;
+  max-width:calc(100vw - 80px);
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* 标题 */
+.header{ text-align:center; margin-bottom:24px; }
+.header h1{ font-size:42px; font-weight:700; margin:0 0 10px; }
+.sub{ font-size:16px; color:#64748b; margin:0; max-width:720px; line-height:1.6; }
+
+/* 上传区域 */
+.uploadSection {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.uploadBtn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.uploadBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.uploadBtn:active {
+  transform: translateY(0);
+}
+
+.uploadHint {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+  font-style: italic;
+}
+
+/* 地图容器 */
+.map{
+  position:relative;
+  width:100%;
+  height:700px;
+  margin:20px auto 0;
+  border:1px solid #e5e7eb;
+  border-radius:16px;
+  overflow:hidden;
+  background:#f9fafb;
+}
+
+/* 网格背景 */
+.gridBg{
+  position:absolute; 
+  inset:0; 
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.05) 1px, transparent 1px);
+  background-size:4% 4%;
+  z-index: 0;
+}
+
+/* 区域牌 */
+.regions{ 
+  position:absolute; 
+  inset:0; 
+  pointer-events:none; 
+  z-index: 1; 
+}
+
+.region{
+  position:absolute;
+  border-radius:16px;
+  border:1px dashed rgba(0,0,0,.15);
+  opacity:.55;
+  transition: all 0.3s ease;
+}
+
+/* 高亮效果 - 拖动时悬停在 region 上 */
+.region.highlighted {
+  opacity: 0.85;
+  border: 2px solid rgba(0,0,0,.4);
+  box-shadow: inset 0 0 20px rgba(255,255,255,0.6);
+  transform: scale(1.02);
+}
+
+.regionLabel{
+  position:absolute; 
+  top:8px; 
+  left:12px;
+  padding:3px 10px; 
+  border-radius:999px;
+  background:rgba(255,255,255,.95);
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+  font-size:14px; 
+  font-weight:600; 
+  color:#0f172a;
+  transition: all 0.3s ease;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.region.highlighted .regionLabel {
+  background: rgba(255,255,255,1);
+  box-shadow: 0 3px 12px rgba(0,0,0,.25);
+  transform: scale(1.1);
+}
+
+/* 照片 Pin */
+.pin{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:220px;
+  cursor:grab; 
+  user-select:none; 
+  z-index: 10;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pin:active{ 
+  cursor:grabbing; 
+}
+
+/* 拖动时的效果 */
+.pin.dragging {
+  opacity: 0.6;
+  transform: translate(-50%,-50%) scale(1.05);
+  z-index: 100;
+  cursor: grabbing;
+}
+
+/* ImageCard 默认样式 */
+.imageCard{ 
+  background:#fff; 
+  border-radius:12px; 
+  overflow:hidden;
+  box-shadow:0 6px 16px rgba(0,0,0,.12); 
+  transition: all 0.3s ease;
+}
+
+.imageCard:hover{ 
+  transform:scale(1.03); 
+  box-shadow:0 10px 24px rgba(0,0,0,.18); 
+}
+
+.pin.dragging .imageCard {
+  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+}
+
+.imageCard img{ 
+  width:100%; 
+  height:120px; 
+  object-fit:cover; 
+}
+
+.imageMeta{ 
+  padding:8px 10px; 
+  text-align:center; 
+}
+
+.imageMeta h3{ 
+  margin:0; 
+  font-size:14px; 
+  font-weight:600; 
+}
+
+.imageMeta p{ 
+  margin:4px 0; 
+  font-size:12px; 
+  color:#64748b; 
+}
+
+.badge{ 
+  display:inline-block; 
+  margin-top:4px; 
+  padding:2px 8px; 
+  font-size:11px;
+  border-radius:999px; 
+  background:#e2e8f0; 
+  color:#0f172a; 
+}
